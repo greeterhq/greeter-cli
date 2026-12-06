@@ -100,6 +100,8 @@ fileignoreconfig:
   checksum: aa7ce6008d91f8eaa49bcdc8f12726c6576b7f7d98d2bce79a8b35eaf2ffc312
 - filename: .kiro/skills/openspec-sync-specs/SKILL.md
   checksum: 0cb83e0b9630ee24b24df9236c58ccba145d3c9594a2dadc1a0fa1a1a58448e5
+- filename: .kiro/steering/security-review.md
+  checksum: 8736439ce36cc32f1b8a7cc2a45e2839bdf55586f72b596d1801557a9e02dcdc
 - filename: AGENTS.md
   checksum: f1b60e6fdfe312e4aaea974c94f9508374d4f25d86840c3358e17fd85db87bf5
 - filename: Gemfile.lock

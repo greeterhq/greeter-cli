@@ -132,7 +132,7 @@ RSpec.describe 'ci.yml contract' do
   describe 'notify-docs',
            requirement: 'ci-publishes-the-trace-on-main-and-weekly',
            scenario: 'notify-docs-dispatches-docs-refresh' do
-    let(:mint) { find_step('notify-docs', uses: 'actions/create-github-app-token@v3') }
+    let(:mint) { find_step('notify-docs', uses: 'actions/create-github-app-token@') }
     let(:dispatch) { find_step('notify-docs', run: 'gh api') }
 
     it 'needs trace, has no token rights and uses the same gate', :aggregate_failures do
@@ -156,7 +156,7 @@ RSpec.describe 'ci.yml contract' do
   describe 'credentials',
            requirement: 'ci-publishes-the-trace-on-main-and-weekly',
            scenario: 'workflow-credentials-are-least-privilege' do
-    let(:mint) { find_step('notify-docs', uses: 'actions/create-github-app-token@v3') }
+    let(:mint) { find_step('notify-docs', uses: 'actions/create-github-app-token@') }
     let(:dispatch) { find_step('notify-docs', run: 'gh api') }
 
     it 'sets top-level permissions to exactly contents: read' do

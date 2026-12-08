@@ -148,9 +148,21 @@ fileignoreconfig:
 - filename: spec/unit/support/repo_trace_document_spec.rb
   checksum: 9422669c4f3e2dd6e9e5a1baec1707560bf07c15a39c28955e2af35bab505757
 - filename: spec/unit/support/slug_spec.rb
-  checksum: 310877f850d9b810dbf2ad649ae9893407edea9c73a49a5c02829113f677ff99
+  checksum: 8dd582454d098361fb56e9ea41079138581d26510929f8a595c81910f53f8422
 - filename: spec/workflows/ci_contract_spec.rb
   checksum: 54429bfc4952f1a8b7d55d1584113653a970abf1796d5641155731b08e0add4b  
 - filename: spec/workflows/cd_contract_spec.rb
   checksum: 81daccb779e1481a6ca81ef636fcc7fdd92f8f71191c3da226bafc497e816120
+- filename: spec/fixtures/action_pins/acceptance_refs.yml
+  checksum: 6aeaa16031faac31ecdc2e44f706df50c99a717b89acd0c5f2ebd9fc0de0a997
+- filename: spec/fixtures/action_pins/tag_only.yml
+  checksum: 01df91d606bf29c72bdf2469bdea72f691fa46df447d5e72e8fb3bc4fe762d14
+- filename: spec/fixtures/action_pins/sha_without_comment.yml
+  checksum: 139a10604d0594dd8d57514bf638b794595eb071a57d0ac7697ac0bb3204be01
+- filename: spec/unit/bin/check_action_pins_spec.rb
+  checksum: a70c3ff3cb1212d5d89739dead17effcdf95dacd548e7297b7a2ff1fc56717a5
+- filename: spec/security/advisory_scan_spec.rb
+  checksum: 32a241c5b0a0ec0d6ad09991db07f695d4a644f54361aebaf808a9dcd9ec6516
+- filename: spec/workflows/security_ci_spec.rb
+  checksum: 5852a511182cee040b6ca99fb63752a5cba6e4668cdda4555b186b89cbcf73de
   version: ""

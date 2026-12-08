@@ -231,3 +231,32 @@ No secret is written to the repo, logs or artifacts.
 3. `actions/setup-go@v6`.
 4. Short pinact comments are rejected by the check; the owner fixes the comment.
 5. `Security Test` keeps `needs: lint`; the release stays blocked (see "Security Test job").
+
+## Verification
+
+Evidence recorded at archive, after PR #22 was merged to main.
+
+- **Pinning (2.5).** The owner ran `pinact run -e '^greeterhq/greeter-acceptance/'`,
+  which pinned 30 references in `ci.yml` and `cd.yml`. `pinact run --check`
+  exited 0, and `bin/check-action-pins .github/workflows/*.yml` exited 0 with no
+  output.
+- **Talisman (2.7).** The owner added the new `ci.yml` and `cd.yml` checksums
+  that Talisman printed at commit, and the commit passed Talisman.
+- **Suite (3.1 to 3.3).** `bundle exec rspec`: 238 examples, 0 failures.
+  `bundle exec cucumber`: 5 scenarios (5 passed), 16 steps (16 passed). RuboCop:
+  59 files, no offenses. `git diff 7147933 --stat -- exe lib` is empty.
+- **Audit (3.4).** `bundle-audit check --update` printed "No vulnerabilities found".
+- **CI.** PR #22 checks: 12 successful. The first green runs are
+  https://github.com/greeterhq/greeter-cli/actions/runs/48024159718 (pull_request)
+  and https://github.com/greeterhq/greeter-cli/actions/runs/48024089370 (push).
+- **PR description (3.7).** It holds the red-step output (238 examples, 8
+  failures, with the eight failing examples), the mutation proofs, the pinact
+  result (30 pinned, `pinact run --check` exit 0, `bin/check-action-pins` exit 0)
+  and both run URLs.
+- **Dependabot (3.6).** The repository's Dependabot page
+  (`github.com/greeterhq/greeter-cli/network/updates`) lists two version-update
+  entries, "Gemfile" (bundler) and the workflows (github-actions), so both
+  ecosystems in `.github/dependabot.yml` are registered.
+- **Not yet exercised.** The pinned `cd.yml` first runs at the next `v*` tag,
+  because CD runs only after CI on a `v*` tag push. Until then its pinned
+  actions are covered by the offline pin check, not by a CD run.

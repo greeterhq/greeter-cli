@@ -11,7 +11,7 @@ group :development, :test do
   gem 'benchmark-ips'                   # micro-benchmarks
   gem 'brakeman', require: false        # static security analysis
   gem 'bundler-audit', require: false   # dependency CVE audit
-  gem 'cucumber', '~> 9.2'
+  gem 'cucumber', '~> 12.0'
   gem 'rack-test'
   gem 'rspec', '~> 3.13'
   gem 'rubocop', require: false

@@ -133,6 +133,8 @@ fileignoreconfig:
   checksum: 1662ec6410f25d27c4283dd5170b870dcaa20b5901b132c38ae4d0f5ac969fe6
 - filename: openspec/specs/release/acceptance-gate/spec.md
   checksum: df25de0674b861a76a5f368f3e2e91c0525d70d8824195dd99341cc9f8b61d72
+- filename: openspec/specs/tooling/dependency-scanning/spec.md
+  checksum: defab10b9c35b5c08d4198754a6ec2d145c14102f9b3dfc6fd2dbea9f13a63de
 - filename: openspec/specs/tooling/live-docs-traceability/spec.md
   checksum: a7cc5906befb68632f9b3dc8ee0bd13ef66a7c360422beda5d77e6f196f8587f
 - filename: spec/unit/support/repo_trace_formatter_spec.rb

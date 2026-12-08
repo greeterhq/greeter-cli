@@ -57,13 +57,28 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: ${{ env.RUBY_VERSION }}
           bundler: ${{ env.BUNDLER_VERSION }}
           bundler-cache: true
+
+      # Fails when an action is referenced by tag only (add-dependency-scanning).
+      # --no-api: no token, no network lookups. Reusable workflows from
+      # greeterhq/greeter-acceptance stay on a vX.Y.Z suite tag, not a SHA.
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+        with:
+          go-version: stable
+
+      - name: Install pinact
+        run: |
+          go install github.com/suzuki-shunsuke/pinact/v5/cmd/pinact@v5.0.2
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Lint action pins
+        run: pinact run --fix=false --no-api -e '^greeterhq/greeter-acceptance/'
 
       # cd.yml writes the acceptance gate ref twice (uses: cannot take
       # expressions); fail here if the two ever drift or stop being vX.Y.Z.
@@ -86,9 +101,9 @@ jobs:
     needs: lint
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: ${{ env.RUBY_VERSION }}
           bundler: ${{ env.BUNDLER_VERSION }}
@@ -104,7 +119,7 @@ jobs:
 
       - name: Upload SimpleCov HTML report
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: simplecov-report
           path: coverage/
@@ -112,7 +127,7 @@ jobs:
 
       # Only after a green run: a red job publishes no trace.
       - name: Upload repo trace (RSpec)
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: repo-trace-spec
           path: tmp/repo-trace-spec.json
@@ -128,9 +143,9 @@ jobs:
     needs: lint
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: ${{ env.RUBY_VERSION }}
           bundler: ${{ env.BUNDLER_VERSION }}
@@ -146,7 +161,7 @@ jobs:
 
       - name: Upload traceability report
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: traceability-report
           path: tmp/traceability.json
@@ -154,7 +169,7 @@ jobs:
 
       # Only after a green run: a red job publishes no trace.
       - name: Upload repo trace (Cucumber)
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: repo-trace-bdd
           path: tmp/repo-trace-bdd.json
@@ -170,9 +185,9 @@ jobs:
     needs: lint
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: ${{ env.RUBY_VERSION }}
           bundler: ${{ env.BUNDLER_VERSION }}
@@ -195,9 +210,9 @@ jobs:
     needs: lint
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: ${{ env.RUBY_VERSION }}
           bundler: ${{ env.BUNDLER_VERSION }}
@@ -207,7 +222,7 @@ jobs:
       # subsequent pushes to the same branch.  The cache is written back
       # automatically by actions/cache when the key is new.
       - name: Restore perf baseline cache
-        uses: actions/cache@v5
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         with:
           path: perf/baseline.json
           # Key includes the branch so each branch tracks its own baseline.
@@ -228,9 +243,9 @@ jobs:
     needs: lint
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: "24"
 
@@ -252,24 +267,24 @@ jobs:
       contents: read
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
 
       # bin/merge-repo-trace uses the standard library only; no bundle needed.
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: ${{ env.RUBY_VERSION }}
 
       # By name from this run only, each into its own directory.
       - name: Download RSpec trace
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: repo-trace-spec
           path: tmp/trace-spec
 
       - name: Download Cucumber trace
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: repo-trace-bdd
           path: tmp/trace-bdd
@@ -278,7 +293,7 @@ jobs:
         run: bin/merge-repo-trace tmp/repo-trace.json tmp/trace-spec/repo-trace-spec.json tmp/trace-bdd/repo-trace-bdd.json
 
       - name: Upload repo trace
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: repo-trace
           path: tmp/repo-trace.json
@@ -300,7 +315,7 @@ jobs:
       # (the right repository_dispatch needs). Revoked when the job ends.
       - name: Mint greeter-docs token
         id: app-token
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.DISPATCH_APP_CLIENT_ID }}
           private-key: ${{ secrets.DISPATCH_APP_PRIVATE_KEY }}

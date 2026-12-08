@@ -49,9 +49,9 @@ fileignoreconfig:
 - filename: .amazonq/skills/openspec-explore/SKILL.md
   checksum: 876a1108aa1e17308218900de76d3b845b201c0dd07b930bd7ad353bd108316d
 - filename: .github/workflows/cd.yml
-  checksum: 77090aa8952a2952cf1da2de86e4294500e55b4f6326bc8ed37c32c5b59906d2
+  checksum: 36a724eb60b48c2bc6d6433f9a1bad75863240574f47cf0662af155415e03aeb
 - filename: .github/workflows/ci.yml
-  checksum: 73753c52a65dfc5a1ffc098a9dc1b8e061f45befb3f90030058d1339896869b1
+  checksum: ee035988be81ee57dbb0194cba4722903a2d3b8f1a70d2ff3e17526bc757d3df
 - filename: .kiro/prompts/opsx-continue.prompt.md
   checksum: e85c9fb03a8d32ba394c81ad9b71d9214fbfe4965deaf15f1e896bb13714912a
 - filename: .kiro/prompts/opsx-ff.prompt.md
@@ -148,11 +148,11 @@ fileignoreconfig:
 - filename: spec/unit/support/repo_trace_document_spec.rb
   checksum: 9422669c4f3e2dd6e9e5a1baec1707560bf07c15a39c28955e2af35bab505757
 - filename: spec/unit/support/slug_spec.rb
-  checksum: 8dd582454d098361fb56e9ea41079138581d26510929f8a595c81910f53f8422
+  checksum: 3e3fdc2f32c627b7730c7e3b5865b03047b1b09b27709b6f7f250463749923d5
 - filename: spec/workflows/ci_contract_spec.rb
-  checksum: 54429bfc4952f1a8b7d55d1584113653a970abf1796d5641155731b08e0add4b  
+  checksum: 5816537c034525c3a504d80c647667d2d25ace64114a6795eaae4f7891ffe7ea  
 - filename: spec/workflows/cd_contract_spec.rb
-  checksum: 81daccb779e1481a6ca81ef636fcc7fdd92f8f71191c3da226bafc497e816120
+  checksum: b936e265cb682a95ca04458eeabcca53e6f69b7414a70c2bc4b484e4714c910a
 - filename: spec/fixtures/action_pins/acceptance_refs.yml
   checksum: 6aeaa16031faac31ecdc2e44f706df50c99a717b89acd0c5f2ebd9fc0de0a997
 - filename: spec/fixtures/action_pins/tag_only.yml

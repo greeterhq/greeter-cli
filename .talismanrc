@@ -119,6 +119,12 @@ fileignoreconfig:
   checksum: cdbf6ea6b55a65e9be04cb928ac0bb9ee9a67ea5da0e5b3f40d324115b81502d
 - filename: bin/merge-repo-trace
   checksum: bf1357e7fd2f3a7f92411e962316808e37c639d90205d09411860be00cea207e
+- filename: openspec/changes/add-dependency-scanning/specs/tooling/dependency-scanning/spec.md
+  checksum: 4cba52fe5a87e940b819dde9e4f6acd6cfb8e7196c5597ca13b9c66820fb3cd0
+- filename: openspec/changes/add-dependency-scanning/tasks.md
+  checksum: 20d9153a9da385f6ff7b515447196647a9b313b677054ab03532255a70aee134
+- filename: openspec/changes/add-dependency-scanning/design.md
+  checksum: 42b304a01871fed5e1a96451f700e95f300379a0c628a10151717cd6f666eb43
 - filename: openspec/changes/archive/2026-09-25-add-hello-world-greeting/proposal.md
   checksum: bef1d309e3e9f6825e3dbab324ad77806bbaf1f75dad06ffa69a4234396b3b0c
 - filename: openspec/changes/archive/2026-09-25-add-hello-world-greeting/tasks.md

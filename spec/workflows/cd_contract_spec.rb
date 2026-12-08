@@ -108,7 +108,7 @@ RSpec.describe 'cd.yml contract' do
   describe 'Announce has no ambient token rights',
            requirement: 'announce-holds-only-a-single-repository-app-token',
            scenario: 'announce-has-no-ambient-token-rights' do
-    let(:mint) { find_step('announce', uses: 'actions/create-github-app-token@v3') }
+    let(:mint) { find_step('announce', uses: 'actions/create-github-app-token@') }
 
     it 'declares empty permissions', :aggregate_failures do
       expect(jobs.fetch('announce')['permissions']).to eq({})

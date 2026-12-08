@@ -53,6 +53,8 @@ RSpec/DescribeClass:
     - "spec/unit/exe/**/*"
     - "spec/trace_check_spec.rb"
     - "spec/unit/support/*_spec.rb"
+    - "spec/unit/bin/check_action_pins_spec.rb"
+    - "spec/workflows/dependabot_config_spec.rb"
     - "spec/fixtures/**/*"
 
 # Security examples are inherently multi-step, and so are the live-docs
@@ -63,6 +65,9 @@ RSpec/ExampleLength:
     - "spec/trace_check_spec.rb"
     - "spec/unit/support/*_spec.rb"
     - "spec/workflows/ci_contract_spec.rb"
+    - "spec/workflows/security_ci_spec.rb"
+    - "spec/workflows/dependabot_config_spec.rb"
+    - "spec/unit/bin/check_action_pins_spec.rb"
 
 RSpec/MultipleExpectations:
   Exclude:

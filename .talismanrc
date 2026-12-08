@@ -49,9 +49,9 @@ fileignoreconfig:
 - filename: .amazonq/skills/openspec-explore/SKILL.md
   checksum: 876a1108aa1e17308218900de76d3b845b201c0dd07b930bd7ad353bd108316d
 - filename: .github/workflows/cd.yml
-  checksum: 77090aa8952a2952cf1da2de86e4294500e55b4f6326bc8ed37c32c5b59906d2
+  checksum: 36a724eb60b48c2bc6d6433f9a1bad75863240574f47cf0662af155415e03aeb
 - filename: .github/workflows/ci.yml
-  checksum: 73753c52a65dfc5a1ffc098a9dc1b8e061f45befb3f90030058d1339896869b1
+  checksum: ee035988be81ee57dbb0194cba4722903a2d3b8f1a70d2ff3e17526bc757d3df
 - filename: .kiro/prompts/opsx-continue.prompt.md
   checksum: e85c9fb03a8d32ba394c81ad9b71d9214fbfe4965deaf15f1e896bb13714912a
 - filename: .kiro/prompts/opsx-ff.prompt.md
@@ -119,6 +119,12 @@ fileignoreconfig:
   checksum: cdbf6ea6b55a65e9be04cb928ac0bb9ee9a67ea5da0e5b3f40d324115b81502d
 - filename: bin/merge-repo-trace
   checksum: bf1357e7fd2f3a7f92411e962316808e37c639d90205d09411860be00cea207e
+- filename: openspec/changes/add-dependency-scanning/specs/tooling/dependency-scanning/spec.md
+  checksum: 4cba52fe5a87e940b819dde9e4f6acd6cfb8e7196c5597ca13b9c66820fb3cd0
+- filename: openspec/changes/add-dependency-scanning/tasks.md
+  checksum: 20d9153a9da385f6ff7b515447196647a9b313b677054ab03532255a70aee134
+- filename: openspec/changes/add-dependency-scanning/design.md
+  checksum: 42b304a01871fed5e1a96451f700e95f300379a0c628a10151717cd6f666eb43
 - filename: openspec/changes/archive/2026-09-25-add-hello-world-greeting/proposal.md
   checksum: bef1d309e3e9f6825e3dbab324ad77806bbaf1f75dad06ffa69a4234396b3b0c
 - filename: openspec/changes/archive/2026-09-25-add-hello-world-greeting/tasks.md
@@ -142,9 +148,21 @@ fileignoreconfig:
 - filename: spec/unit/support/repo_trace_document_spec.rb
   checksum: 9422669c4f3e2dd6e9e5a1baec1707560bf07c15a39c28955e2af35bab505757
 - filename: spec/unit/support/slug_spec.rb
-  checksum: 310877f850d9b810dbf2ad649ae9893407edea9c73a49a5c02829113f677ff99
+  checksum: 3e3fdc2f32c627b7730c7e3b5865b03047b1b09b27709b6f7f250463749923d5
 - filename: spec/workflows/ci_contract_spec.rb
-  checksum: 54429bfc4952f1a8b7d55d1584113653a970abf1796d5641155731b08e0add4b  
+  checksum: 5816537c034525c3a504d80c647667d2d25ace64114a6795eaae4f7891ffe7ea  
 - filename: spec/workflows/cd_contract_spec.rb
-  checksum: 81daccb779e1481a6ca81ef636fcc7fdd92f8f71191c3da226bafc497e816120
+  checksum: b936e265cb682a95ca04458eeabcca53e6f69b7414a70c2bc4b484e4714c910a
+- filename: spec/fixtures/action_pins/acceptance_refs.yml
+  checksum: 6aeaa16031faac31ecdc2e44f706df50c99a717b89acd0c5f2ebd9fc0de0a997
+- filename: spec/fixtures/action_pins/tag_only.yml
+  checksum: 01df91d606bf29c72bdf2469bdea72f691fa46df447d5e72e8fb3bc4fe762d14
+- filename: spec/fixtures/action_pins/sha_without_comment.yml
+  checksum: 139a10604d0594dd8d57514bf638b794595eb071a57d0ac7697ac0bb3204be01
+- filename: spec/unit/bin/check_action_pins_spec.rb
+  checksum: a70c3ff3cb1212d5d89739dead17effcdf95dacd548e7297b7a2ff1fc56717a5
+- filename: spec/security/advisory_scan_spec.rb
+  checksum: 32a241c5b0a0ec0d6ad09991db07f695d4a644f54361aebaf808a9dcd9ec6516
+- filename: spec/workflows/security_ci_spec.rb
+  checksum: 5852a511182cee040b6ca99fb63752a5cba6e4668cdda4555b186b89cbcf73de
   version: ""

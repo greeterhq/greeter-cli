@@ -37,6 +37,8 @@ Thumbs.db
 !/bin/check-acceptance-ref
 # Tracked: run by ci.yml (trace job) to merge the per-job repo traces.
 !/bin/merge-repo-trace
+# Tracked: run by the specs to check that every workflow action is pinned.
+!/bin/check-action-pins
 
 # Kiro local caches (keep steering, hooks, specs tracked)
 .kiro/**/cache/

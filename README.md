@@ -161,6 +161,34 @@ metadata, never test descriptions. CI uploads it as the `repo-trace` artifact
 on pushes to `main` and every Monday, then sends `docs-refresh` to
 greeter-docs.
 
+### Dependency scanning and pinned actions
+
+CI's `Security Test` job runs `bundle exec bundle-audit update` and then
+`bundle exec bundle-audit check` against the committed `Gemfile.lock`. There is
+no `--ignore` and no `continue-on-error`. A release (`cd.yml`) runs only after a
+green `CI` run, so a known advisory blocks it. Run the same check locally:
+
+```bash
+bundle exec bundle-audit update && bundle exec bundle-audit check
+```
+
+Every `uses:` in `.github/workflows/*.yml` is pinned to a 40-character commit SHA
+with the exact tag in a comment (`# v5.1.0`). The `lint` job fails on tag-only
+references (`pinact run --fix=false --no-api`), and `spec/workflows/security_ci_spec.rb`
+runs the offline check:
+
+```bash
+ruby bin/check-action-pins .github/workflows/*.yml
+```
+
+To pin a new or updated action, write it by tag and run
+`pinact run -e '^greeterhq/greeter-acceptance/'` (needs network access). The
+`greeterhq/greeter-acceptance` reusable workflow stays on a `vX.Y.Z` suite tag;
+change `gate.yml@vX.Y.Z` and `acceptance_ref` in `cd.yml` together, by hand.
+Dependabot (`.github/dependabot.yml`) opens weekly PRs for bundler and GitHub
+Actions, minor and patch updates grouped, label `dependencies`, and ignores
+`greeterhq/greeter-acceptance*`.
+
 ## Architecture
 
 Hexagonal. Dependencies point inward only; adapters depend on `greeter-core`,

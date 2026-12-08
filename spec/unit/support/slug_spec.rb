@@ -65,7 +65,26 @@ SLUG_REAL_HEADINGS = {
   'Trace job merges and uploads on main and schedule' => 'trace-job-merges-and-uploads-on-main-and-schedule',
   'Notify-docs dispatches docs-refresh' => 'notify-docs-dispatches-docs-refresh',
   'Workflow credentials are least-privilege' => 'workflow-credentials-are-least-privilege',
-  'Scheduled run creates no release' => 'scheduled-run-creates-no-release'
+  'Scheduled run creates no release' => 'scheduled-run-creates-no-release',
+  # tooling/dependency-scanning (add-dependency-scanning)
+  'CI fails on a known advisory' => 'ci-fails-on-a-known-advisory',
+  'Advisory in the lockfile fails and is named' => 'advisory-in-the-lockfile-fails-and-is-named',
+  'Security Test job audits the committed lockfile with no bypass' =>
+    'security-test-job-audits-the-committed-lockfile-with-no-bypass',
+  'A release requires a passing Security Test' => 'a-release-requires-a-passing-security-test',
+  'Release path cannot run unless CI passed' => 'release-path-cannot-run-unless-ci-passed',
+  'Every action is pinned to a commit SHA' => 'every-action-is-pinned-to-a-commit-sha',
+  'Tag-only action fails the pin check' => 'tag-only-action-fails-the-pin-check',
+  'SHA without an exact tag comment fails the pin check' =>
+    'sha-without-an-exact-tag-comment-fails-the-pin-check',
+  'Acceptance reusable workflows stay on a suite tag' => 'acceptance-reusable-workflows-stay-on-a-suite-tag',
+  'Workflows in this repo pin every action' => 'workflows-in-this-repo-pin-every-action',
+  'Lint job installs and runs pinact' => 'lint-job-installs-and-runs-pinact',
+  'Dependabot opens update PRs for bundler and GitHub Actions' =>
+    'dependabot-opens-update-prs-for-bundler-and-github-actions',
+  'Both ecosystems update weekly' => 'both-ecosystems-update-weekly',
+  'Minor and patch updates are grouped and labelled' => 'minor-and-patch-updates-are-grouped-and-labelled',
+  'Dependabot leaves the acceptance suite to the owner' => 'dependabot-leaves-the-acceptance-suite-to-the-owner'
 }.freeze
 
 RSpec.describe 'RepoTrace::Slug',

@@ -105,7 +105,7 @@ fileignoreconfig:
 - filename: AGENTS.md
   checksum: f1b60e6fdfe312e4aaea974c94f9508374d4f25d86840c3358e17fd85db87bf5
 - filename: Gemfile.lock
-  checksum: 3a4b2e983df3939ed9eeaf0ae9b64147681c42697f98cd1428ec5cdf610d4c20
+  checksum: 5a18ab2df0324fd60fc50b6e325bdc2867c3eb225fac3aec13003aedf0f7fb7f
 - filename: README.md
 - filename: bin/check-acceptance-ref
   checksum: 85f62f2d90be978eb59534a24ad95701849df314f6fd4f0ac616b05127a595ff
